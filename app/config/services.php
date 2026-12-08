@@ -91,6 +91,26 @@ if (Debugger::$showBar === true && php_sapi_name() !== 'cli') {
 // $app->register('db', $pdoClass, [ $dsn, $config['database']['user'] ?? null, $config['database']['password'] ?? null ]);
 
 /**********************************************
+ *           Database Service Setup           *
+ **********************************************/
+$dbFile = $config['database']['file_path'];
+ 
+// SQLite crée silencieusement un fichier vide si le chemin est faux : on s'arrête avant
+if (!is_file($dbFile)) {
+	throw new RuntimeException("Base SQLite introuvable : $dbFile");
+}
+ 
+$dsn = 'sqlite:' . $dbFile;
+ 
+// Dev (barre Tracy visible) : PdoQueryCapture journalise les requêtes ; sinon PdoWrapper
+$pdoClass = Debugger::$showBar === true ? PdoQueryCapture::class : PdoWrapper::class;
+ 
+$app->register('db', $pdoClass, [ $dsn ], function (PDO $db) {
+	$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+	$db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+	$db->exec('PRAGMA foreign_keys = ON'); // désactivé par défaut en SQLite
+});
+/**********************************************
  *         Third-Party Integrations           *
  **********************************************/
 // Google OAuth Example:

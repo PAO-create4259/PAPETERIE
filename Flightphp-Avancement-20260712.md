@@ -27,8 +27,8 @@
 | 2 | Environnement installé | Terminé | 7 dec 14h30|
 | 3 | Premier « Hello » avec Flight | Terminé | 7 dec 15h15 |
 | 4 | Cahier des charges lu et note de recherche commencée |Terminé|7dec 15h 30  |
-| 5 | Modèle de données et base SQLite | À faire | … |
-| 6 | Première entité de bout en bout (clients) | À faire | … |
+| 5 | Modèle de données et base SQLite | Terminé |  8déc 10h 50 |
+| 6 | Première entité de bout en bout (clients) | En cours | … |
 | 7 | Authentification et rôles | À faire | … |
 | 8 | Maquettes et retours visuels | À faire | … |
 | 9 | Jalon de fin de séance | À faire | … |
@@ -133,13 +133,73 @@ Le résultat (vue dans `app/views/` ou réponse directe) est renvoyé par Flight
 - [X] Fichier `schema.sql` écrit
 - [X] Fichier `seed.sql` avec des données de démonstration
 - [X] Base SQLite créée à partir des scripts
-- [ ] Connexion PDO fonctionnelle
+- [X] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
 
-…
+1. Entités retenues
 
-**Difficultés rencontrées :** …
+La base de données de l'application de gestion de papeterie est composée de huit entités principales :
+
+Users : gère les comptes des utilisateurs de l'application (clients, gestionnaires et administrateurs).
+Password_resets : permet de gérer les demandes de réinitialisation des mots de passe oubliés.
+Customers : contient les informations personnelles des clients.
+Categories : permet de classer les produits par catégories.
+Products : contient les informations des produits (référence, nom, description, prix, stock et image).
+Orders : permet d'enregistrer les commandes des clients.
+Order_lines : contient les détails des commandes (produits commandés, quantités et prix unitaires).
+Audit_logs : conserve l'historique des actions effectuées dans l'application.
+2. Choix des clés
+
+Chaque table possède une clé primaire (id) de type INTEGER PRIMARY KEY AUTOINCREMENT, permettant d'identifier chaque enregistrement de manière unique.
+
+Les clés étrangères permettent d'établir les relations entre les différentes tables :
+
+password_resets.user_id référence users.id.
+customers.created_by référence users.id.
+products.category_id référence categories.id.
+orders.customer_id référence customers.id.
+orders.created_by référence users.id.
+order_lines.order_id référence orders.id.
+order_lines.product_id référence products.id.
+audit_logs.user_id référence users.id.
+3. Contraintes d'intégrité
+
+Plusieurs contraintes sont utilisées pour garantir la cohérence des données :
+
+NOT NULL : rend obligatoires les informations essentielles.
+UNIQUE : empêche les doublons pour les adresses e-mail, les références des produits et les noms des catégories.
+CHECK : vérifie certaines conditions, comme l'interdiction des prix et des stocks négatifs.
+DEFAULT : attribue automatiquement certaines valeurs, comme le rôle d'un utilisateur ou le statut initial d'une commande.
+FOREIGN KEY : garantit la cohérence des relations entre les tables.
+
+Une contrainte UNIQUE(order_id, product_id) empêche également qu'un même produit apparaisse plusieurs fois dans une même commande.
+
+4. Choix concernant la suppression des données
+
+La suppression logique et la suppression physique sont utilisées selon les besoins.
+
+Suppression logique :
+
+Pour les utilisateurs et les produits, des colonnes is_active permettent de désactiver un compte ou un produit sans supprimer définitivement ses informations.
+
+Suppression physique :
+
+Certaines données peuvent être supprimées définitivement lorsque cela est approprié.
+
+Les règles suivantes sont définies pour les relations :
+
+ON DELETE CASCADE : lorsqu'un utilisateur est supprimé, ses demandes de réinitialisation de mot de passe sont également supprimées. Lorsqu'une commande est supprimée, ses lignes de commande sont également supprimées.
+ON DELETE SET NULL : lorsqu'un utilisateur est supprimé, les références à cet utilisateur dans les clients, les commandes et les historiques sont remplacées par NULL.
+ON DELETE RESTRICT : empêche la suppression d'un client possédant des commandes ou d'une catégorie contenant des produits.
+5. Autres choix importants
+Les mots de passe sont enregistrés sous forme de hash pour garantir leur confidentialité.
+Les prix unitaires sont conservés dans order_lines afin de préserver le prix appliqué au moment de chaque commande.
+Les dates de création et de modification permettent de suivre l'évolution des enregistrements.
+Les index sont utilisés pour accélérer les recherches fréquentes, notamment sur les noms des clients, les noms des produits, les dates et les statuts des commandes.
+Les clés étrangères sont activées avec PRAGMA foreign_keys = ON pour garantir l'intégrité référentielle dans SQLite.
+
+**Difficultés rencontrées :** Ma binome n'est pas présente le 8 décembre mais ele travaille à distance 
 
 ---
 
@@ -192,7 +252,7 @@ Le résultat (vue dans `app/views/` ou réponse directe) est renvoyé par Flight
 
 - [ ] Dépôt Git propre, avec un historique de commits lisible
 - [ ] `README` expliquant comment installer et lancer le projet
-- [ ] Base SQLite créée par script
+- [X] Base SQLite créée par script
 - [ ] Liste des clients affichée depuis la base
 
 **Adresse du dernier commit : …**
@@ -206,7 +266,7 @@ Une ligne par séance de travail.
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
 | 7 décembre 2026| 4heure | 1,2,3,4 | … | 1|
-
+| 8 décembre 2026| 4heure | 5 | … | |
 ---
 
 ## Répartition globale du travail

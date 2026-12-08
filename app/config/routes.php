@@ -27,4 +27,18 @@ $router->group('', function(Router $router) use ($app) {
 		$router->post('/users/@id:[0-9]', [ ApiExampleController::class, 'updateUser' ]);
 	});
 	
+	// TEMPORAIRE : verifie la connexion PDO. A supprimer ensuite (expose la structure de la base).
+	$router->get('/db-check', function() use ($app) {
+		$db = $app->db();
+		$result = [
+			'sqlite_version' => $db->fetchField('SELECT sqlite_version()'),
+			'foreign_keys'   => (int) $db->query('PRAGMA foreign_keys')->fetchColumn(),
+			'tables'         => [],
+		];
+		$tables = $db->fetchAll("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name");
+		foreach ($tables as $t) {
+			$result['tables'][$t['name']] = (int) $db->fetchField('SELECT COUNT(*) FROM "' . $t['name'] . '"');
+		}
+		$app->json($result);
+	});
 }, [ SecurityHeadersMiddleware::class ]);
