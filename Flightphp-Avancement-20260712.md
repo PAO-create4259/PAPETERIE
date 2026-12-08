@@ -23,10 +23,10 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Organisation du binôme | Bloqué | … |
-| 2 | Environnement installé | Terminé | … |
-| 3 | Premier « Hello » avec Flight | À faire | … |
-| 4 | Cahier des charges lu et note de recherche commencée | À faire | … |
+| 1 | Organisation du binôme | En cours | … |
+| 2 | Environnement installé | Terminé | 7 dec 14h30|
+| 3 | Premier « Hello » avec Flight | Terminé | 7 dec 15h15 |
+| 4 | Cahier des charges lu et note de recherche commencée |Terminé|7dec 15h 30  |
 | 5 | Modèle de données et base SQLite | À faire | … |
 | 6 | Première entité de bout en bout (clients) | À faire | … |
 | 7 | Authentification et rôles | À faire | … |
@@ -62,34 +62,67 @@
 
 ## Étape 3 : Premier « Hello » avec Flight
 
-- [ ] FlightPHP installé
-- [ ] Une première route répond dans le navigateur
-- [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
-- [ ] Le rôle de chaque dossier ou fichier principal est compris
+- [X] FlightPHP installé
+- [X] Une première route répond dans le navigateur
+- [X] Choix de départ : ~~minimal~~/ squelette (barrer la mention inutile)
+- [x] Le rôle de chaque dossier ou fichier principal est compris
 
 **Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
 
-…
+Le navigateur envoie une requête HTTP vers le serveur qui exécute `public/index.php` et charge la configuration via `app/config/bootstrap.php`.
+FlightPHP compare l'URL et la méthode HTTP avec les routes déclarées dans `app/config/routes.php`, puis appelle le contrôleur ou la fonction associée.
+Le résultat (vue dans `app/views/` ou réponse directe) est renvoyé par FlightPHP au navigateur sous forme de réponse HTTP.
 
 ---
 
 ## Étape 4 : Cahier des charges et note de recherche
 
-- [ ] Cahier des charges lu par les deux membres
-- [ ] Rôles et droits de chaque rôle définis (tableau ci-dessous)
+- [X] Cahier des charges lu par les deux membres
+- [X] Rôles et droits de chaque rôle définis (tableau ci-dessous)
 - [ ] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
 
 | Action | Visiteur | Utilisateur | Gestionnaire | Administrateur |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Consulter la page d'accueil | OUI | OUI | OUI | OUI |
+| s'inscrire / se connecter/se déconnecter | NON | OUI | OUI | OUI |
+| Consulter et modifier son propre profil / mot de passe | NON | OUI | OUI | OUI |
+| Consulter la liste des produits | OUI | OUI | OUI | OUI |
+| Consulter la liste et le détail des clients | NON| NON | OUI | OUI |
+| Créer ou modifier un client| NON | NON | OUI | OUI |
+| Supprimer un client|NON | NON | OUI | OUI |
+| Consulter les catégories et les produits | OUI| OUI | OUI | OUI |
+| Créer, modifier ou supprimer catégories et produits | NON | NON | OUI | OUI |
+| Créer et consulter les commandes | NON | OUI | OUI | OUI |
+| Modifier le statut ou annuler/supprimer une commande | NON | NON | OUI | OUI |
+| Consulter le tableau de bord | NON | NON | accès limité | OUI |
+| Gérer les comptes utilisateurs et attribuer les rôles| NON | NON | OUI | OUI |
 
 **Pistes de recherche traitées :**
 
-| Piste | Réponse en 3 à 5 lignes | Source consultée |
+| Piste | Réponse courte (FlightPHP & AJAX) | Source |
 |---|---|---|
-| … | … | … |
+| Mot de passe sécurisé | Hacher avec `password_hash()` (bcrypt/Argon2id) et vérifier avec `password_verify()` côté serveur PHP, jamais en clair. | https://www.php.net/manual/fr/function.password-hash.php |
+| Session ou jeton | Utiliser les sessions PHP côté serveur pour l'application web ; un jeton convient mieux aux API sans état ou multi-clients. | https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Cookies |
+| Authentification et autorisation | L'authentification vérifie l'identité, l'autorisation vérifie les droits selon le rôle dans un middleware/contrôleur FlightPHP (y compris en AJAX). | https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html |
+| Route et adresse inexistante | Une route associe méthode HTTP et URL dans FlightPHP ; une adresse inexistante renvoie une 404 (vue HTML ou `Flight::json(..., 404)` en AJAX). | https://docs.flightphp.com/learn/routing |
+| Pagination, tri et filtres | Paginer, trier (liste blanche de colonnes) et filtrer en SQL (`WHERE`, `ORDER BY`, `LIMIT`, `OFFSET`) et actualiser la liste via `fetch` (AJAX). | https://www.php.net/manual/fr/book.pdo.php |
+| Problème N+1 et ID inexistant | Éviter les requêtes répétées en boucle via jointures SQL ou chargement groupé ; renvoyer une erreur 404 si l'identifiant n'existe pas. | https://docs.flightphp.com/learn/error-handling |
+| Validation et double envoi | Valider les données côté serveur dans FlightPHP ; bloquer le double clic en désactivant le bouton pendant l'AJAX et en utilisant un jeton/PRG. | https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html |
+| Suppression logique ou définitive et données liées | Choisir une suppression logique (statut/date) ou physique et encadrer les relations SQL (`OrderLine`, commandes) selon les règles métier. | https://www.sqlite.org/foreignkeys.html |
+| Indicateurs et graphiques du tableau de bord | Afficher les KPI clés (clients, produits, commandes, CA) et un graphique alimenté par une route FlightPHP renvoyant du JSON via AJAX. | https://www.chartjs.org/docs/latest/ |
+| Modifications du profil nécessitant une vérification | Exiger la confirmation du mot de passe actuel pour modifier le mot de passe ou des informations sensibles du compte. | https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html |
+| États d'un écran et erreur sans détail technique | Prévoir les états chargement, succès, erreur et vide (notamment sur les appels AJAX) avec des messages clairs sans stack trace technique. | https://www.nngroup.com/articles/visibility-of-system-status/ |
+| Persona et parcours utilisateur | Le persona représente un profil type (ex. employé de papeterie) ; le parcours décrit ses étapes pour accomplir une tâche (ex. créer une commande). | https://www.nngroup.com/articles/persona/ |
+| Menu et tri par cartes | Regrouper les entrées du menu par tâches et rôles ; le tri par cartes aide à structurer les catégories selon la logique des utilisateurs. | https://www.nngroup.com/articles/card-sorting-definition/ |
+| Charte graphique | Document cadrant logo, couleurs, typographies, icônes et règles d'usage visuel pour garder une identité cohérente. | https://www.nngroup.com/articles/design-systems-101/ |
+| Grille, espacement et hiérarchie typo | Utiliser une grille alignée, une échelle d'espacement régulière et une hiérarchie de titres claire pour structurer les pages et vues. | https://developer.mozilla.org/fr/docs/Web/CSS/CSS_grid_layout |
+| Contraste minimal et zone tactile | Respecter les seuils de contraste WCAG et prévoir des zones interactives assez larges pour un usage confortable sur écran tactile. | https://www.w3.org/WAI/WCAG22/quickref/ |
+| Design system | Bibliothèque de composants réutilisables (boutons, formulaires, tableaux, alertes) et de règles partagées pour harmoniser l'interface. | https://www.nngroup.com/articles/design-systems-101/ |
+| États d'un composant et tests utilisateurs | Dessiner les états repos, survol/focus, actif, désactivé, chargement et erreur ; observer 3 à 5 utilisateurs sur des tâches concrètes. | https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/ |
+
+
 
 ---
 
@@ -172,7 +205,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| 7 décembre 2026| 4heure | 1,2,3,4 | … | 1|
 
 ---
 
