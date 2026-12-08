@@ -207,8 +207,8 @@ Les clés étrangères sont activées avec PRAGMA foreign_keys = ON pour garanti
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Liste | [ ] | … | … |
-| Pagination | [ ] | … | … |
+| Liste | [x] | 8déc 11h48 | 4259 |
+| Pagination | [x] | 8déc 11h48 | 4259 |
 | Détail | [ ] | … | … |
 | Page 404 pour un identifiant inexistant | [ ] | … | … |
 | Formulaire de création avec validation côté serveur | [ ] | … | … |

@@ -1,9 +1,11 @@
 <?php
 
 use app\controllers\ApiExampleController;
+use app\controllers\CustomerController;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
+
 
 /** 
  * @var Router $router 
@@ -41,4 +43,9 @@ $router->group('', function(Router $router) use ($app) {
 		}
 		$app->json($result);
 	});
+
+	// Étape 6 : clients
+	$router->get('/admin/customers', [ CustomerController::class, 'index' ]);
+
+
 }, [ SecurityHeadersMiddleware::class ]);
