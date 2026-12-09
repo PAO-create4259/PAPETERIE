@@ -239,12 +239,28 @@ la logique est répartie entre le contrôleur, qui gère les routes et les répo
 
 ## Étape 8 : Maquettes et retours visuels
 
-- [ ] Croquis ou maquettes des écrans principaux ajoutés au dépôt
-- [ ] Messages de succès et d'erreur présents
-- [ ] État « liste vide » présent
+- [X] Croquis ou maquettes des écrans principaux ajoutés au dépôt
+- [X] Messages de succès et d'erreur présents
+- [X] État « liste vide » présent
 - [ ] Indicateur de chargement ou retour après une action
 
-**Décisions de design prises (couleurs, polices, composants) :** …
+**Décisions de design prises (couleurs, polices, composants) :** 
+
+Décisions de design prises (couleurs, polices, composants)
+
+L'identité visuelle de la maquette marie l'esprit rétro-moderne et éditorial inspiré de l'univers Nectar à la clarté e-commerce d'une boutique de papeterie : 
+- une palette articulée autour du bordeaux profond (#82152D) comme teinte signature, 
+- du rouge cerise (#D52D35), 
+- du rose poudré (#F5B9C8) et du rose clair (#FCE5E8) pour les accents,
+- posée sur des fonds crème (#FFF8EF) et beige papier (#F3EBDD) 
+- avec un texte foncé (#542332) pour garantir un contraste lisible. 
+
+Côté typographie:
+- une police Serif expressive structure les grands titres et accroches éditoriales 
+- une police Sans Serif soignée assure la lisibilité des paragraphes, formulaires, tableaux et fiches fonctionnelles. 
+
+Enfin, les composants équilibrent l'expression graphique et l'efficacité : la boutique met en avant photographies produits uniformes, catégories circulaires, quadrillages fins, festons et étiquettes discrètes, tandis que l'espace de gestion adopte une mise en page plus sobre (barre latérale, barre supérieure, cartes KPI, tableaux filtrables et badges de statut) adaptée au PC comme au mobile.
+
 
 ---
 
@@ -266,7 +282,7 @@ Une ligne par séance de travail.
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
 | 7 décembre 2026| 4heure | 1,2,3,4 | … | 1|
-| 8 décembre 2026| 4heure | 5,6 | … | |
+| 8 décembre 2026| 4heure | 5,6,8|Indicateur de chargement ou retour après une action| |
 ---
 
 ## Répartition globale du travail
