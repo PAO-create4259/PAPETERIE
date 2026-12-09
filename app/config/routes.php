@@ -52,7 +52,7 @@ $router->group('', function(Router $router) use ($app) {
 	//à vérifier pour faire l
 	$router->get('/customers/@id', [ CustomerController::class, 'show' ]);
 
-	// Etape --
+	// Etape 7 : inscription
 $router->get('/inscription', [
     InscriptionController::class,
     'showInscription'

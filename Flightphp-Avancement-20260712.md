@@ -128,8 +128,8 @@ Le résultat (vue dans `app/views/` ou réponse directe) est renvoyé par Flight
 
 ## Étape 5 : Modèle de données et base SQLite
 
-- [ ] Attributs, types, clés et contraintes définis pour chaque entité
-- [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
+- [X] Attributs, types, clés et contraintes définis pour chaque entité
+- [X] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
 - [X] Fichier `schema.sql` écrit
 - [X] Fichier `seed.sql` avec des données de démonstration
 - [X] Base SQLite créée à partir des scripts
@@ -199,7 +199,7 @@ Les dates de création et de modification permettent de suivre l'évolution des 
 Les index sont utilisés pour accélérer les recherches fréquentes, notamment sur les noms des clients, les noms des produits, les dates et les statuts des commandes.
 Les clés étrangères sont activées avec PRAGMA foreign_keys = ON pour garantir l'intégrité référentielle dans SQLite.
 
-**Difficultés rencontrées :** Ma binome n'est pas présente le 8 décembre mais ele travaille à distance 
+**Difficultés rencontrées :** Ma binome n'est pas présente le 8 décembre mais ele travaille à distance et a eu une coupure d'électricité.
 
 ---
 
@@ -225,8 +225,8 @@ la logique est répartie entre le contrôleur, qui gère les routes et les répo
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Inscription | [ ] | … | … |
-| Connexion avec mot de passe haché | [ ] | … | … |
+| Inscription | [ ] | … | 4236 |
+| Connexion avec mot de passe haché | [ ] | … |4236|
 | Déconnexion | [ ] | … | … |
 | Protection des pages selon le rôle | [ ] | … | … |
 | Contrôle des droits sur chaque route | [ ] | … | … |
