@@ -48,38 +48,6 @@ $router->group('', function(Router $router) use ($app) {
 	// Étape 6 : clients
 	$router->get('/admin/customers', [ CustomerController::class, 'index' ]);
 
-	// ÉTAPE : --
-
-// Afficher le formulaire
-$router->get('/inscription', [
-    InscriptionController::class,
-    'showInscription'
-]);
-
-// Traiter l'inscription
-$router->post('/inscription', [
-    InscriptionController::class,
-    'inscription'
-]);
-
-// Demander une réinitialisation du mot de passe
-$router->post('/mot-de-passe-oublie', [
-    InscriptionController::class,
-    'demanderReinitialisation'
-]);
-
-// Afficher le formulaire de réinitialisation
-$router->get('/reinitialiser', [
-    InscriptionController::class,
-    'showReinitialisation'
-]);
-
-// Enregistrer le nouveau mot de passe
-$router->post('/reinitialiser', [
-    InscriptionController::class,
-    'reinitialiserMotDePasse'
-]);
-
 
 }, [ SecurityHeadersMiddleware::class ]);
 
