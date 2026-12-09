@@ -79,7 +79,7 @@ Le résultat (vue dans `app/views/` ou réponse directe) est renvoyé par Flight
 
 - [X] Cahier des charges lu par les deux membres
 - [X] Rôles et droits de chaque rôle définis (tableau ci-dessous)
-- [ ] Réponses aux pistes de recherche commencées
+- [X] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
 
@@ -250,10 +250,10 @@ la logique est répartie entre le contrôleur, qui gère les routes et les répo
 
 ## Étape 9 : Jalon de fin de séance
 
-- [ ] Dépôt Git propre, avec un historique de commits lisible
+- [X] Dépôt Git propre, avec un historique de commits lisible
 - [ ] `README` expliquant comment installer et lancer le projet
 - [X] Base SQLite créée par script
-- [ ] Liste des clients affichée depuis la base
+- [X] Liste des clients affichée depuis la base
 
 **Adresse du dernier commit : …**
 
@@ -266,7 +266,7 @@ Une ligne par séance de travail.
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
 | 7 décembre 2026| 4heure | 1,2,3,4 | … | 1|
-| 8 décembre 2026| 4heure | 5 | … | |
+| 8 décembre 2026| 4heure | 5,6 | … | |
 ---
 
 ## Répartition globale du travail
