@@ -6,6 +6,8 @@
 		<p>Aucun client enregistré pour le moment.</p>
 	</div>
 <?php } else { ?>
+	<a href="/admin/customers/ajouter">+Ajouter un client</a>
+
 	<table>
 		<thead>
 			<tr>
