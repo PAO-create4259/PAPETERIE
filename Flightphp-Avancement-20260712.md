@@ -28,7 +28,7 @@
 | 3 | Premier « Hello » avec Flight | Terminé | 7 dec 15h15 |
 | 4 | Cahier des charges lu et note de recherche commencée |Terminé|7dec 15h 30  |
 | 5 | Modèle de données et base SQLite | Terminé |  8déc 10h 50 |
-| 6 | Première entité de bout en bout (clients) | En cours | … |
+| 6 | Première entité de bout en bout (clients) | Terminé | 9déc 12h 00 |
 | 7 | Authentification et rôles | À faire | … |
 | 8 | Maquettes et retours visuels | À faire | … |
 | 9 | Jalon de fin de séance | À faire | … |
@@ -209,15 +209,15 @@ Les clés étrangères sont activées avec PRAGMA foreign_keys = ON pour garanti
 |---|---|---|---|
 | Liste | [x] | 8déc 11h48 | 4259 |
 | Pagination | [x] | 8déc 11h48 | 4259 |
-| Détail | [ ] | … | … |
-| Page 404 pour un identifiant inexistant | [ ] | … | … |
-| Formulaire de création avec validation côté serveur | [ ] | … | … |
-| Modification | [ ] | … | … |
-| Suppression avec confirmation | [ ] | … | … |
+| Détail | [x] | 8déc 16h30 | 4259 |
+| Page 404 pour un identifiant inexistant | [x] | 8déc 16h30 | 4259 |
+| Formulaire de création avec validation côté serveur | [x] | 9déc 12h00 | 4259 |
+| Modification  | [x] | 9déc 11h30 | 4259 |
+| Suppression avec confirmation | [x] | 9déc 11h30 | 4259 |
 
 **Choix techniques justifiés (organisation du code, gestion des erreurs, validation) :**
+la logique est répartie entre le contrôleur, qui gère les routes et les réponses, le modèle, qui effectue les requêtes SQL préparées, et les vues, qui affichent les pages. Les données sont validées côté serveur, notamment les champs obligatoires et le format de l’adresse e-mail; en cas d’erreur, le formulaire est réaffiché avec les valeurs saisies et les messages correspondants. Les identifiants inexistants renvoient une 404, et la suppression est refusée lorsqu’un client possède des commandes, afin de préserver l’intégrité des données.
 
-…
 
 ---
 

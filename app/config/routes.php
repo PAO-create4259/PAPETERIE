@@ -48,6 +48,9 @@ $router->group('', function(Router $router) use ($app) {
 	// Étape 6 : clients
 	$router->get('/admin/customers', [ CustomerController::class, 'index' ]);
 
+	//à vérifier pour faire l
+	$router->get('/customers/@id', [ CustomerController::class, 'show' ]);
+
 
 }, [ SecurityHeadersMiddleware::class ]);
 
