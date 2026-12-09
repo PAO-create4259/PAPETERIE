@@ -584,3 +584,63 @@ l'utilisateur.
 métier, mais elle n'est pas explicitement imposée dans le socle
 fonctionnel du cahier des charges. Décidez ensemble de son périmètre
 avant de l'ajouter.
+
+
+--Je veux faire un site de e-commerce d' un magasin de papeterie, je veux que tu me génères une maquette intéractive s'inspirant du style d'image que je t'ai donné et voici les pages principales dont j'ai besoin:
+1. Accès (visiteur)
+
+Écran	Adresse	Niveau
+Accueil	/	1
+Connexion	/login	1 ok
+Inscription	/register	1ok
+Mot de passe oublié (demande, puis nouveau mot de passe)	/forgot, /reset/{jeton}	2 ok
+
+2. Clients (gestionnaire, administrateur)
+
+Écran	Adresse	État chez vous
+Liste (pagination, recherche, filtres)	/customers	fait (pagination)ok
+Fiche détaillée avec ses commandes	/customers/{id}	fait
+Création	/customers/create	à faire ok
+Modification	/customers/{id}/edit	fait ok
+Confirmation de suppression	/customers/{id}/delete	fait
+
+3. Produits et catégories (consultation pour tous, écriture pour gestionnaire et administrateur)
+
+Écran	Adresse
+Liste des produits (tri, recherche, filtre par catégorie)	/products
+Fiche produit	/products/{id}
+Formulaire création/modification	/products/create, /products/{id}/edit
+Confirmation de suppression	/products/{id}/delete
+Liste des catégories	/categories
+Formulaire catégorie	/categories/create, /categories/{id}/edit
+Confirmation de suppression catégorie	/categories/{id}/delete
+
+4. Commandes (utilisateur, gestionnaire, administrateur)
+
+Écran	Adresse
+Liste (filtres par statut, client, date)	/orders
+Détail avec ses lignes et le total	/orders/{id}
+Nouvelle commande : client + lignes de produits	/orders/create
+Modification du statut	/orders/{id}/edit
+Confirmation d'annulation ou suppression	/orders/{id}/delete
+
+5. Tableau de bord : /dashboard
+Quelques indicateurs (clients, produits, commandes, chiffre d'affaires) et un graphique. Votre tableau de droits le limite au gestionnaire (accès restreint) et à l'administrateur.
+
+6. Profil (tout utilisateur connecté)
+
+Écran	Adresse
+Mon profil (nom, e-mail)	/profile
+Changement de mot de passe, avec le mot de passe actuel	/profile/password
+
+7. Administration (administrateur, et gestionnaire pour les comptes selon votre tableau)
+
+Écran	Adresse	Niveau
+Liste des comptes	/users	2
+Modification d'un rôle ou d'un statut	/users/{id}/edit	2
+Journal des actions	/audit	3
+
+8. Pages système
+404 « Page introuvable » : déjà faite.
+
+Mon projet est en SQLite et flightPHP

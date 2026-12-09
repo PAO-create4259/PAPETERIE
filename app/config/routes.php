@@ -47,10 +47,19 @@ $router->group('', function(Router $router) use ($app) {
 	});
 
 	// Étape 6 : clients
-	$router->get('/admin/customers', [ CustomerController::class, 'index' ]);
 
-	//à vérifier pour faire l
+	$router->get('/admin/customers', [ CustomerController::class, 'index' ]);
+	//détails
 	$router->get('/customers/@id', [ CustomerController::class, 'show' ]);
+	//modifier un client
+	$router->get('/admin/customers/modifier/@id', [ CustomerController::class, 'edit' ]);
+	$router->post('/customers/enregistrer_modif/@id', [ CustomerController::class, 'update' ]);
+	//supprimer
+	$router->get('/admin/customers/confirmation_suppression/@id', [ CustomerController::class, 'confirmDelete' ]);
+	$router->post('/customers/delete/@id', [ CustomerController::class, 'destroy' ]);
+    //créer un client
+	$router->get('/admin/customers/ajouter', [ CustomerController::class, 'creation' ]);
+	$router->post('/admin/customers/ajouter', [ CustomerController::class, 'store' ]);
 
 	// Etape 7 : inscription
 $router->get('/inscription', [
