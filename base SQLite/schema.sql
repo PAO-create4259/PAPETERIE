@@ -5,7 +5,11 @@ CREATE TABLE users (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
     name            TEXT NOT NULL,
     email           TEXT NOT NULL UNIQUE,
-    password_hash   TEXT NOT NULL,
+    password_hash TEXT NOT NULL,
+    first_name TEXT NOT NULL DEFAULT '',
+    phone TEXT NOT NULL DEFAULT '',
+    city TEXT NOT NULL DEFAULT '',
+    role TEXT NOT NULL DEFAULT 'visitor',
 
    role TEXT NOT NULL DEFAULT 'visitor'
     CHECK (role IN ('visitor', 'user', 'manager', 'admin')),

@@ -4,6 +4,7 @@ use app\controllers\ApiExampleController;
 use app\controllers\CustomerController;
 use app\controllers\InscriptionController;
 use app\middlewares\SecurityHeadersMiddleware;
+
 use flight\Engine;
 use flight\net\Router;
 
@@ -50,6 +51,34 @@ $router->group('', function(Router $router) use ($app) {
 
 	//à vérifier pour faire l
 	$router->get('/customers/@id', [ CustomerController::class, 'show' ]);
+
+	// Etape --
+$router->get('/inscription', [
+    InscriptionController::class,
+    'showInscription'
+]);
+
+$router->post('/inscription', [
+    InscriptionController::class,
+    'inscription'
+]);
+
+// MOT DE PASSE OUBLIE
+$router->post('/INSCRIPTIONmot-de-passe-oublie', [
+    InscriptionController::class,
+    'demanderReinitialisation'
+]);
+
+// REINITIALISATION DU MOT DE PASSE
+$router->get('/reinitialiser', [
+    InscriptionController::class,
+    'showReinitialisation'
+]);
+
+$router->post('/reinitialiser', [
+    InscriptionController::class,
+    'reinitialiserMotDePasse'
+]);
 
 
 }, [ SecurityHeadersMiddleware::class ]);
