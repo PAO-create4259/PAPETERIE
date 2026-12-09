@@ -1,0 +1,13 @@
+# Dependances Composer / FlightPHP
+/vendor/
+
+# Fichiers de configuration sensibles
+.env
+
+#Fichiers temporaires
+*.log
+/tmp/
+
+#Fichiers système 
+.DS_Store
+Thumbs.db
