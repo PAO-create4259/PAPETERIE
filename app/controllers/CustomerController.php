@@ -36,4 +36,20 @@ class CustomerController {
 		], 'content');
 		$this->app->render('layout', [ 'title' => 'Clients' ]);
 	}
+
+	/** GET /customers/@id : fiche détaillée d'un client */
+	public function show($id): void {
+		$customer = (new Customer($this->app->db()))->find((int) $id);
+ 
+		// Identifiant inexistant : page 404 (et on s'arrête là)
+		if ($customer === null) {
+			$this->app->response()->status(404);
+			$this->app->render('page404', [], 'content');
+			$this->app->render('layout', [ 'title' => 'Page introuvable' ]);
+			return;
+		}
+ 
+		$this->app->render('customers/show', [ 'customer' => $customer ], 'content');
+		$this->app->render('layout', [ 'title' => $customer['first_name'] . ' ' . $customer['last_name'] ]);
+	}
 }

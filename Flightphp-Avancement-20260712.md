@@ -209,8 +209,8 @@ Les clés étrangères sont activées avec PRAGMA foreign_keys = ON pour garanti
 |---|---|---|---|
 | Liste | [x] | 8déc 11h48 | 4259 |
 | Pagination | [x] | 8déc 11h48 | 4259 |
-| Détail | [ ] | … | … |
-| Page 404 pour un identifiant inexistant | [ ] | … | … |
+| Détail | [x] | 8déc 16h30 | 4259 |
+| Page 404 pour un identifiant inexistant | [x] | 8déc 16h30 | 4259 |
 | Formulaire de création avec validation côté serveur | [ ] | … | … |
 | Modification | [ ] | … | … |
 | Suppression avec confirmation | [ ] | … | … |

@@ -35,4 +35,24 @@ class Customer {
 			 LIMIT $limit OFFSET $offset"
 		);
 	}
+
+	//trouver la page détaillé d'un client
+	public function find(int $id): ?array {
+		$rows = $this->db->fetchAll(
+			"SELECT c.*,
+			        u.name AS created_by_name,
+			        (SELECT COUNT(*) FROM orders o WHERE o.customer_id = c.id) AS orders_count
+			 FROM customers c
+			 LEFT JOIN users u ON u.id = c.created_by
+			 WHERE c.id = ?
+			 LIMIT 1",
+			[ $id ]
+		);
+ 
+		if (count($rows) === 0) {
+			return null;
+		}
+		$row = $rows[0];
+		return is_array($row) ? $row : $row->getData();
+	}
 }

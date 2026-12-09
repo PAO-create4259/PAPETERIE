@@ -21,7 +21,7 @@
 			<?php foreach ($customers as $c) { ?>
 				<tr>
 					<td><?= (int) $c['id'] ?></td>
-					<td><?= $e($c['last_name']) ?></td>
+					<td><a href="/customers/<?= (int) $c['id'] ?>"><?= $e($c['last_name']) ?></a></td>
 					<td><?= $e($c['first_name']) ?></td>
 					<td><?= $e($c['email'] ?: '—') ?></td>
 					<td><?= $e($c['phone'] ?: '—') ?></td>
