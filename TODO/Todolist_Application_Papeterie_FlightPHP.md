@@ -591,17 +591,17 @@ avant de l'ajouter.
 
 Écran	Adresse	Niveau
 Accueil	/	1
-Connexion	/login	1
-Inscription	/register	1
-Mot de passe oublié (demande, puis nouveau mot de passe)	/forgot, /reset/{jeton}	3
+Connexion	/login	1 ok
+Inscription	/register	1ok
+Mot de passe oublié (demande, puis nouveau mot de passe)	/forgot, /reset/{jeton}	2 ok
 
 2. Clients (gestionnaire, administrateur)
 
 Écran	Adresse	État chez vous
-Liste (pagination, recherche, filtres)	/customers	fait (pagination)
+Liste (pagination, recherche, filtres)	/customers	fait (pagination)ok
 Fiche détaillée avec ses commandes	/customers/{id}	fait
-Création	/customers/create	à faire
-Modification	/customers/{id}/edit	fait
+Création	/customers/create	à faire ok
+Modification	/customers/{id}/edit	fait ok
 Confirmation de suppression	/customers/{id}/delete	fait
 
 3. Produits et catégories (consultation pour tous, écriture pour gestionnaire et administrateur)
