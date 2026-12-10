@@ -8,13 +8,13 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (user git) | … |
-| ETU 1 (numéro étudiant du membre 1) | … |
-| Membre 2 (user git) | … |
-| ETU 2 (numéro étudiant du membre 2) | … |
-| Contexte choisi (gargote, papeterie, autre) | … |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Membre 1 (nom, prénom) | PAO-create4259|
+| ETU 1 (numéro étudiant du membre 1) | 4259 |
+| Membre 2 (nom, prénom) | MRCOLLSKIN-netizen |
+| ETU 2 (numéro étudiant du membre 2) |4236 |
+| Contexte choisi (gargote, papeterie, autre) | papeterie |
+| Nom du projet |Nectar-PAPETERIE|
+| Adresse du dépôt Git | https://github.com/PAO-create4259/PAPETERIE.git |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 

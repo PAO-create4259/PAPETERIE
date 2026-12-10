@@ -17,9 +17,9 @@ use flight\net\Router;
 // This wraps all routes in the group with the SecurityHeadersMiddleware
 $router->group('', function(Router $router) use ($app) {
 
-	$router->get('/', function() use ($app) {
+	/*$router->get('/', function() use ($app) {
 		$app->render('welcome', [ 'message' => 'You are gonna do great things!' ]);
-	});
+	});*/
 
 	$router->get('/hello-world/@name', function($name) {
 		echo '<h1>Hello world! Oh hey '.$name.'!</h1>';
@@ -45,6 +45,8 @@ $router->group('', function(Router $router) use ($app) {
 		}
 		$app->json($result);
 	});
+	//Entrée 
+	$router->get('/', [ CustomerController::class, 'index' ]);
 
 	// Étape 6 : clients
 

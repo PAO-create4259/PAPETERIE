@@ -93,6 +93,9 @@ class CustomerController {
 		if ($form['email'] !== '' && filter_var($form['email'], FILTER_VALIDATE_EMAIL) === false) {
 			$errors['email'] = 'Adresse e-mail invalide.';
 		}
+		if ($form['phone'] !== '' && !preg_match('/^0[0-9]{2} [0-9]{2} [0-9]{3} [0-9]{2}$/', $form['phone'])) {
+			$errors['phone'] = 'Le téléphone doit respecter le format 03X XX XXX XX.';
+		}
 
 		if (!$errors) {
 			try {
@@ -178,6 +181,9 @@ class CustomerController {
 		}
 		if ($form['email'] !== '' && filter_var($form['email'], FILTER_VALIDATE_EMAIL) === false) {
 			$errors['email'] = 'Adresse e-mail invalide.';
+		}
+		if ($form['phone'] !== '' && !preg_match('/^0[0-9]{2} [0-9]{2} [0-9]{3} [0-9]{2}$/', $form['phone'])) {
+			$errors['phone'] = 'Le téléphone doit respecter le format 033 33 333 33.';
 		}
 
 		if (!$errors) {
