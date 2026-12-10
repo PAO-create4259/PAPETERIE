@@ -53,10 +53,10 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tables `Category` et `Product` ajoutées au schéma | [ ] | … | … |
-| Liste des produits avec leur catégorie | [ ] | … | … |
-| Détail d'un produit | [ ] | … | … |
-| Création et modification d'un produit (prix, stock, catégorie) | [ ] | … | … |
+| Tables `Category` et `Product` ajoutées au schéma | [x] | 10déc 11h43 | 4259 |
+| Liste des produits avec leur catégorie| [x] | 10déc 11h43 | 4259 |
+| Détail d'un produit | [x] | 10déc 11h43 | 4259 |
+| Création et modification d'un produit (prix, stock, catégorie) | [x] | 10déc 11h43 | 4259 |
 | Droits : lecture pour l'utilisateur, écriture pour le gestionnaire | [ ] | … | … |
 
 **Choix de modélisation justifiés (clés étrangères, contraintes sur le prix et le stock) :**

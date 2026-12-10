@@ -1,8 +1,10 @@
 <?php
 
 use app\controllers\ApiExampleController;
+use app\controllers\CategoryController;
 use app\controllers\CustomerController;
 use app\controllers\InscriptionController;
+use app\controllers\ProductController;
 use app\middlewares\SecurityHeadersMiddleware;
 
 use flight\Engine;
@@ -62,6 +64,19 @@ $router->group('', function(Router $router) use ($app) {
     //créer un client
 	$router->get('/admin/customers/ajouter', [ CustomerController::class, 'creation' ]);
 	$router->post('/admin/customers/ajouter', [ CustomerController::class, 'store' ]);
+
+	//Niveau 2
+	// Produit et catégories
+	$router->get('/categories', [ CategoryController::class, 'index' ]);
+	$router->get('/products', [ ProductController::class, 'index' ]);
+	$router->get('/products/create', [ ProductController::class, 'create' ]);
+	$router->post('/products', [ ProductController::class, 'store' ]);
+	$router->get('/products/@id:[0-9]+', [ ProductController::class, 'show' ]);
+	$router->get('/products/@id:[0-9]+/edit', [ ProductController::class, 'edit' ]);
+	$router->post('/products/@id:[0-9]+', [ ProductController::class, 'update' ]);
+
+
+	//====================================== Morgan
 
 	// Etape 7 : inscription
 $router->get('/inscription', [
