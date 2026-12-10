@@ -1,18 +1,31 @@
 PRAGMA foreign_keys = ON;
 
 --1. TABLE USERS
+
 CREATE TABLE users (
     id              INTEGER PRIMARY KEY AUTOINCREMENT,
     name            TEXT NOT NULL,
     email           TEXT NOT NULL UNIQUE,
-    password_hash TEXT NOT NULL,
-    first_name TEXT NOT NULL DEFAULT '',
-    phone TEXT NOT NULL DEFAULT '',
-    city TEXT NOT NULL DEFAULT '',
-    role TEXT NOT NULL DEFAULT 'visitor',
+    password_hash   TEXT NOT NULL,
+    first_name      TEXT NOT NULL DEFAULT '',
+    phone           TEXT NOT NULL DEFAULT '',
+    city            TEXT NOT NULL DEFAULT '',
 
-   role TEXT NOT NULL DEFAULT 'visitor'
-    CHECK (role IN ('visitor', 'user', 'manager', 'admin')),
+    role            TEXT NOT NULL DEFAULT 'visitor'
+                    CHECK (role IN ('visitor', 'user', 'manager', 'admin')),
+
+    is_active       INTEGER NOT NULL DEFAULT 1
+                    CHECK (is_active IN (0, 1)),
+
+    failed_attempts INTEGER NOT NULL DEFAULT 0
+                    CHECK (failed_attempts >= 0),
+
+    locked_until    TEXT,
+
+    created_at      TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 
     --indique si le compte de l'utilisateur est actif(imaginons qu'un employé quitte la papeterie)
     is_active       INTEGER NOT NULL DEFAULT 1

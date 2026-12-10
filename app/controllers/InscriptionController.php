@@ -220,12 +220,14 @@ class InscriptionController
         $password = $this->input('password');
         $confirmation = $this->input('confirmation');
 
-        if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
-            return $this->app->json([
-                'success' => false,
-                'message' => 'Lien invalide.'
-            ], 400);
-        }
+
+if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
+    return $this->app->json([
+        'success' => false,
+        'message' => 'Lien invalide.'
+    ], 400);
+}
+
 
         if (strlen($password) < 8) {
             return $this->app->json([

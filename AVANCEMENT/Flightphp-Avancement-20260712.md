@@ -30,7 +30,7 @@
 | 5 | Modèle de données et base SQLite | Terminé |  8déc 10h 50 |
 | 6 | Première entité de bout en bout (clients) | Terminé | 9déc 12h 00 |
 | 7 | Authentification et rôles | À faire | … |
-| 8 | Maquettes et retours visuels | À faire | … |
+| 8 | Maquettes et retours visuels | Terminé |9déc |
 | 9 | Jalon de fin de séance | À faire | … |
 
 ---
