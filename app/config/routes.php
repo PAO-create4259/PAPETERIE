@@ -63,8 +63,7 @@ $router->group('', function(Router $router) use ($app) {
 	$router->get('/admin/customers/ajouter', [ CustomerController::class, 'creation' ]);
 	$router->post('/admin/customers/ajouter', [ CustomerController::class, 'store' ]);
 
-
-	// Etape 7
+	// Etape 7 : inscription
 $router->get('/inscription', [
     InscriptionController::class,
     'showInscription'

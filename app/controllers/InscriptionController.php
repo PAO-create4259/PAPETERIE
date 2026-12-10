@@ -220,7 +220,8 @@ class InscriptionController
         $password = $this->input('password');
         $confirmation = $this->input('confirmation');
 
-        if (!preg_match('/^[a-f0-9]{64}$/',   password_hash TEXT NOT NULL,
+        if (!preg_match('/^[a-f0-9]{64}$/', 
+          password_hash TEXT NOT NULL,
     first_name TEXT NOT NULL DEFAULT '',
     phone TEXT NOT NULL DEFAULT '',
     city TEXT NOT NULL DEFAULT '',
