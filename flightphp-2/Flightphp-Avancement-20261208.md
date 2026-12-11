@@ -92,17 +92,19 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Tri par colonne sur l'ensemble des données (côté serveur) | [ ] | … | … |
-| Recherche textuelle avec délai de déclenchement | [ ] | … | … |
-| Filtres (statut, date, catégorie) | [ ] | … | … |
-| Paramètres de tri, de recherche et de filtre conservés dans l'adresse | [ ] | … | … |
-| Message clair quand aucun résultat ne correspond | [ ] | … | … |
+| Tri par colonne sur l'ensemble des données (côté serveur) — liste des clients et produits | [x] | 11/12/2026 | ETU 4259 |
+| Recherche textuelle avec délai de déclenchement — liste des clients et produits | [x] | 11/12/2026 | ETU 4259 |
+| Filtres (statut, date, catégorie) — liste des clients et produits | [x] | 11/12/2026 | ETU 4259 |
+| Paramètres de tri, de recherche et de filtre conservés dans l'adresse — liste des clients et produits | [x] | 11/12/2026 | ETU 4259 |
+| Message clair quand aucun résultat ne correspond — liste des clients et produits | [x] | 11/12/2026 | ETU 4259 |
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 
-…
+- Dans les listes des clients et des produits, l'utilisateur saisit une recherche ou choisit un filtre.
+- Les critères sont transmis au serveur et appliqués à la requête SQL pour sélectionner et trier les résultats.
+- L'adresse conserve les critères ; la page affiche les résultats correspondants ou un message si aucun résultat n'est trouvé.
 
-**Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** …
+**Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** À renseigner (volume et temps de test non communiqués).
 
 ---
 

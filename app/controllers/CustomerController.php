@@ -9,7 +9,7 @@ use PDOException;
 class CustomerController {
 
 	// Nombre de clients par page (passez à 10 quand vous aurez plus de données)
-	private const PER_PAGE = 3;
+	private const PER_PAGE = 5;
 
 	protected Engine $app;
 
@@ -18,25 +18,65 @@ class CustomerController {
 	}
 
 	/** GET /customers : liste paginée des clients */
-	public function index(): void {
-		$customers = new Customer($this->app->db());
+	// MODIFICATION ÉTAPE 3 : recherche, tri et filtres des clients.
+public function index(): void {
 
-		$total = $customers->count();
-		$pages = max(1, (int) ceil($total / self::PER_PAGE));
+	$customers = new Customer($this->app->db());
 
-		// ?page=abc, ?page=-4 ou ?page=999 ne cassent rien : on ramène la valeur dans [1 ; $pages]
-		$page = (int) ($this->app->request()->query['page'] ?? 1);
-		$page = min(max(1, $page), $pages);
+	$query = $this->app->request()->query;
 
-		// La vue est rendue dans la variable $content, puis insérée dans le gabarit "layout"
-		$this->app->render('customers/index', [
-			'customers' => $customers->getPage($page, self::PER_PAGE),
-			'total'     => $total,
-			'page'      => $page,
-			'pages'     => $pages,
-		], 'content');
-		$this->app->render('layout', [ 'title' => 'Clients' ]);
+	// Récupération des paramètres.
+	$filters = [
+		'q' => trim((string) ($query['q'] ?? '')),
+		'status' => $query['status'] ?? 'all',
+		'date_from' => trim((string) ($query['date_from'] ?? '')),
+		'date_to' => trim((string) ($query['date_to'] ?? '')),
+	];
+
+	// Sécurisation du filtre de statut.
+	if (!in_array($filters['status'], [
+		'all',
+		'with_orders',
+		'without_orders'
+	], true)) {
+		$filters['status'] = 'all';
 	}
+
+	// Vérification des dates.
+	foreach (['date_from', 'date_to'] as $dateField) {
+		if ($filters[$dateField] !== ''
+			&& !preg_match('/^\d{4}-\d{2}-\d{2}$/', $filters[$dateField])) {
+			$filters[$dateField] = '';
+		}
+	}
+
+	// Comptage des clients correspondant aux filtres.
+	$total = $customers->count($filters);
+
+	$pages = max(1, (int) ceil($total / self::PER_PAGE));
+
+	$page = max(1, (int) ($query['page'] ?? 1));
+	$page = min($page, $pages);
+
+	// Récupération des clients.
+	$customerList = $customers->getPage(
+		$page,
+		self::PER_PAGE,
+		$filters
+	);
+
+	$this->app->render('customers/index', [
+		'customers' => $customerList,
+		'total' => $total,
+		'page' => $page,
+		'pages' => $pages,
+		'filters' => $filters,
+	], 'content');
+
+	$this->app->render('layout', [
+		'title' => 'Clients'
+	]);
+}
 
 	/** GET /customers/@id : fiche détaillée d'un client */
 	public function show($id): void {
@@ -183,9 +223,8 @@ class CustomerController {
 			$errors['email'] = 'Adresse e-mail invalide.';
 		}
 		if ($form['phone'] !== '' && !preg_match('/^0[0-9]{2} [0-9]{2} [0-9]{3} [0-9]{2}$/', $form['phone'])) {
-			$errors['phone'] = 'Le téléphone doit respecter le format 033 33 333 33.';
+			$errors['phone'] = 'Le téléphone doit respecter le format 03X XX XXX XX.';
 		}
-
 		if (!$errors) {
 			try {
 				$id = $customers->create($form);

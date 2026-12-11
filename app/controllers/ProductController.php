@@ -26,44 +26,82 @@ class ProductController {
 	 * ------------------------------------------------------------------ */
 
 	/** GET /products : liste paginée, chaque produit avec sa catégorie */
-	public function index(): void {
-		$db = $this->app->db();
-		$products = new Product($db);
-		$categoryId = null;
-		$category = null;
-		$categoryQuery = $this->app->request()->query['category_id'] ?? null;
-		if ($categoryQuery !== null) {
-			if ((!is_string($categoryQuery) && !is_int($categoryQuery))
-				|| !ctype_digit((string) $categoryQuery)
-				|| (int) $categoryQuery < 1) {
-				$this->app->notFound();
-				return;
-			}
+	// MODIFICATION ÉTAPE 3 : recherche, filtres et tri des produits.
+public function index(): void {
+	$db = $this->app->db();
 
-			$categoryId = (int) $categoryQuery;
-			$category = (new Category($db))->find($categoryId);
-			if ($category === null) {
-				$this->app->notFound();
-				return;
-			}
-		}
+	$products = new Product($db);
+	$categoryModel = new Category($db);
 
-		$total = $products->count($categoryId);
-		$pages = max(1, (int) ceil($total / self::PER_PAGE));
+	$query = $this->app->request()->query;
 
-		// ?page=abc, ?page=-4 ou ?page=999 ne cassent rien : on ramène la valeur dans [1 ; $pages]
-		$page = (int) ($this->app->request()->query['page'] ?? 1);
-		$page = min(max(1, $page), $pages);
+	// Récupération et nettoyage des paramètres de recherche.
+	$filters = [
+		'q' => trim((string) ($query['q'] ?? '')),
+		'category_id' => '',
+		'date_from' => trim((string) ($query['date_from'] ?? '')),
+		'date_to' => trim((string) ($query['date_to'] ?? '')),
+	];
 
-		$this->app->render('products/index', [
-			'products' => $products->getPage($page, self::PER_PAGE, $categoryId),
-			'total'    => $total,
-			'page'     => $page,
-			'pages'    => $pages,
-			'category' => $category,
-		], 'content');
-		$this->app->render('layout', [ 'title' => 'Produits' ]);
+	// Vérification de la catégorie.
+	$categoryId = $query['category_id'] ?? '';
+
+	if ($categoryId !== '' && ctype_digit((string) $categoryId)
+		&& (int) $categoryId > 0) {
+		$filters['category_id'] = (int) $categoryId;
 	}
+
+	// Vérification des dates.
+	foreach (['date_from', 'date_to'] as $dateField) {
+		if ($filters[$dateField] !== ''
+			&& !preg_match('/^\d{4}-\d{2}-\d{2}$/', $filters[$dateField])) {
+			$filters[$dateField] = '';
+		}
+	}
+
+	// Vérification de la catégorie sélectionnée.
+	$category = null;
+
+	if ($filters['category_id'] !== '') {
+		$category = $categoryModel->find($filters['category_id']);
+
+		if ($category === null) {
+			$filters['category_id'] = '';
+		}
+	}
+
+	// Comptage après application des filtres.
+	$total = $products->count($filters);
+
+	$pages = max(1, (int) ceil($total / self::PER_PAGE));
+
+	$page = max(1, (int) ($query['page'] ?? 1));
+	$page = min($page, $pages);
+
+	// Récupération des résultats depuis SQLite.
+	$productList = $products->getPage(
+		$page,
+		self::PER_PAGE,
+		$filters
+	);
+
+	// Récupération des catégories pour le menu déroulant.
+	$categories = $categoryModel->all();
+
+	$this->app->render('products/index', [
+		'products' => $productList,
+		'total' => $total,
+		'page' => $page,
+		'pages' => $pages,
+		'category' => $category,
+		'categories' => $categories,
+		'filters' => $filters,
+	], 'content');
+
+	$this->app->render('layout', [
+		'title' => 'Produits'
+	]);
+}
 
 	/** GET /products/@id : fiche d'un produit */
 	public function show($id): void {

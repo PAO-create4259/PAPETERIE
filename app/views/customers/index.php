@@ -9,10 +9,52 @@
 			<a class="customers-add-button" href="/admin/customers/ajouter">＋ Nouveau client</a>
 		<?php } ?>
 	</div>
+	<form class="filter-form" method="GET" action="/admin/customers" data-customers-filters>
+		<label class="filter-field filter-search">
+			<span>Rechercher un client</span>
+			<input
+				type="search"
+				name="q"
+				placeholder="Nom, prénom, e-mail, téléphone ou ville..."
+				value="<?= $e($filters['q']) ?>"
+			>
+		</label>
+
+		<label class="filter-field">
+			<span>Commandes</span>
+			<select name="status">
+				<option value="all" <?= $filters['status'] === 'all' ? 'selected' : '' ?>>
+				Tous
+				</option>
+				<option value="with_orders" <?= $filters['status'] === 'with_orders' ? 'selected' : '' ?>>
+					Avec commandes
+				</option>
+				<option value="without_orders" <?= $filters['status'] === 'without_orders' ? 'selected' : '' ?>>
+					Sans commandes
+				</option>
+			</select>
+		</label>
+
+		<label class="filter-field filter-date">
+			<span>Date d'enregistrement</span>
+			<input type="date" name="date_from" value="<?= $e($filters['date_from']) ?>">
+		</label>
+
+		<label class="filter-field filter-date">
+			<span>Jusqu'au</span>
+			<input type="date" name="date_to" value="<?= $e($filters['date_to']) ?>">
+		</label>
+
+		<button class="filter-submit" type="submit">Rechercher</button>
+		<a class="filter-reset" href="/admin/customers" data-customers-reset>Réinitialiser</a>
+	</form>
+
+	<p class="filter-live" data-customers-live aria-live="polite"></p>
+<div id="customers-results">
 
 	<?php if (empty($customers)) { ?>
 		<div class="customers-empty">
-			<p>Aucun client enregistré pour le moment.</p>
+<p>Aucun client ne correspond à votre recherche.</p>
 		</div>
 	<?php } else { ?>
 		<div class="customers-table-card">
@@ -61,4 +103,6 @@
 			</div>
 		</div>
 	<?php } ?>
+</div>	
 </section>
+<script src="/filtre/customers-filters.js" defer></script>

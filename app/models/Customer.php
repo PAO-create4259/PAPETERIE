@@ -16,25 +16,111 @@ class Customer {
 		$this->db = $db;
 	}
 
-	public function count(): int {
-		return (int) $this->db->fetchField('SELECT COUNT(*) FROM customers');
+	// MODIFICATION ÉTAPE 3 : compter les clients selon les filtres.
+public function count(array $filters = []): int {
+	$sql = "SELECT COUNT(*) FROM customers c WHERE 1=1";
+	$params = [];
+
+	if (!empty($filters['q'])) {
+		$sql .= " AND (
+			c.first_name LIKE ?
+			OR c.last_name LIKE ?
+			OR c.email LIKE ?
+			OR c.phone LIKE ?
+			OR c.city LIKE ?
+		)";
+
+		$search = '%' . $filters['q'] . '%';
+
+		for ($i = 0; $i < 5; $i++) {
+			$params[] = $search;
+		}
 	}
 
-	/**
-	 * Une page de clients, triés par nom puis prénom.
-	 * LIMIT et OFFSET sont forcés en entiers : on ne les passe pas en paramètre texte.
-	 */
-	public function getPage(int $page, int $perPage): array {
-		$limit  = max(1, $perPage);
-		$offset = max(0, ($page - 1) * $limit);
-
-		return $this->db->fetchAll(
-			"SELECT id, first_name, last_name, email, phone, city, created_at
-			 FROM customers
-			 ORDER BY last_name, first_name, id
-			 LIMIT $limit OFFSET $offset"
-		);
+	if (!empty($filters['status']) && $filters['status'] === 'with_orders') {
+		$sql .= " AND EXISTS (
+			SELECT 1 FROM orders o WHERE o.customer_id = c.id
+		)";
 	}
+
+	if (!empty($filters['status']) && $filters['status'] === 'without_orders') {
+		$sql .= " AND NOT EXISTS (
+			SELECT 1 FROM orders o WHERE o.customer_id = c.id
+		)";
+	}
+
+	if (!empty($filters['date_from'])) {
+		$sql .= " AND date(c.created_at) >= date(?)";
+		$params[] = $filters['date_from'];
+	}
+
+	if (!empty($filters['date_to'])) {
+		$sql .= " AND date(c.created_at) <= date(?)";
+		$params[] = $filters['date_to'];
+	}
+
+	return (int) $this->db->fetchField($sql, $params);
+}
+
+// MODIFICATION ÉTAPE 3 : liste des clients filtrés avec pagination.
+public function getPage(int $page, int $perPage, array $filters = []): array {
+	$limit = max(1, $perPage);
+	$offset = max(0, ($page - 1) * $limit);
+
+	$sql = "SELECT c.id, c.first_name, c.last_name, c.email,
+	               c.phone, c.city, c.created_at,
+	               (SELECT COUNT(*) FROM orders o
+	                WHERE o.customer_id = c.id) AS orders_count
+	        FROM customers c
+	        WHERE 1=1";
+
+	$params = [];
+
+	if (!empty($filters['q'])) {
+		$sql .= " AND (
+			c.first_name LIKE ?
+			OR c.last_name LIKE ?
+			OR c.email LIKE ?
+			OR c.phone LIKE ?
+			OR c.city LIKE ?
+		)";
+
+		$search = '%' . $filters['q'] . '%';
+
+		for ($i = 0; $i < 5; $i++) {
+			$params[] = $search;
+		}
+	}
+
+	if (!empty($filters['status']) && $filters['status'] === 'with_orders') {
+		$sql .= " AND EXISTS (
+			SELECT 1 FROM orders o WHERE o.customer_id = c.id
+		)";
+	}
+
+	if (!empty($filters['status']) && $filters['status'] === 'without_orders') {
+		$sql .= " AND NOT EXISTS (
+			SELECT 1 FROM orders o WHERE o.customer_id = c.id
+		)";
+	}
+
+	if (!empty($filters['date_from'])) {
+		$sql .= " AND date(c.created_at) >= date(?)";
+		$params[] = $filters['date_from'];
+	}
+
+	if (!empty($filters['date_to'])) {
+		$sql .= " AND date(c.created_at) <= date(?)";
+		$params[] = $filters['date_to'];
+	}
+
+	$sql .= " ORDER BY c.last_name COLLATE NOCASE ASC,
+	                 c.first_name COLLATE NOCASE ASC, c.id ASC";
+
+	$sql .= " LIMIT $limit OFFSET $offset";
+
+	return $this->db->fetchAll($sql, $params);
+}
 
 	//trouver la page détaillé d'un client
 	public function find(int $id): ?array {

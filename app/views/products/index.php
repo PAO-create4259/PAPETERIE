@@ -15,10 +15,51 @@ $money = fn($v) => number_format((float) $v, fmod((float) $v, 1) == 0 ? 0 : 2, '
 			<a class="products-create-button" href="/products/create">＋ Ajouter un produit</a>
 		</header>
 
+		<form class="filter-form" method="GET" action="/products" data-products-filters>
+			<label class="filter-field filter-search">
+				<span>Rechercher un produit</span>
+				<input
+					type="search"
+					name="q"
+					placeholder="Nom ou référence..."
+					value="<?= $e($filters['q']) ?>"
+				>
+			</label>
+
+			<label class="filter-field">
+				<span>Catégorie</span>
+				<select name="category_id">
+					<option value="">Toutes les catégories</option>
+					<?php foreach ($categories as $cat) { ?>
+						<option
+							value="<?= (int) $cat['id'] ?>"
+							<?= (string) $filters['category_id'] === (string) $cat['id'] ? 'selected' : '' ?>
+						>
+							<?= $e($cat['name']) ?>
+						</option>
+					<?php } ?>
+				</select>
+			</label>
+
+			<label class="filter-field filter-date">
+				<span>Date d'enregistrement</span>
+				<input type="date" name="date_from" value="<?= $e($filters['date_from']) ?>">
+			</label>
+
+			<label class="filter-field filter-date">
+				<span>Jusqu'au</span>
+				<input type="date" name="date_to" value="<?= $e($filters['date_to']) ?>">
+			</label>
+
+			<button class="filter-submit" type="submit">Rechercher</button>
+			<a class="filter-reset" href="/products" data-products-reset>Réinitialiser</a>
+		</form>
+
+		<p class="filter-live" data-products-live aria-live="polite"></p>
+<div id="products-results">
 		<?php if (empty($products)) { ?>
 			<div class="products-empty">
-				<p>Aucun produit enregistré pour le moment.</p>
-			</div>
+				<p>Aucun produit ne correspond à votre recherche.</p>			</div>
 		<?php } else { ?>
 			<div class="products-grid">
 				<?php foreach ($products as $p) { ?>
@@ -71,4 +112,6 @@ $money = fn($v) => number_format((float) $v, fmod((float) $v, 1) == 0 ? 0 : 2, '
 			</div>
 		<?php } ?>
 	</div>
+</div>
 </section>
+<script src="/filtre/products-filters.js" defer></script>

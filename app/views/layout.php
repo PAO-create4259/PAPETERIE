@@ -14,6 +14,8 @@ $isProductsRoute = is_string($currentPath) && str_starts_with($currentPath, '/pr
 	<title><?= $e($title ?? 'Papeterie') ?> – Papeterie</title>
 	<!-- Feuille externe : la politique CSP du projet (SecurityHeadersMiddleware) bloque le CSS en ligne -->
 	<link rel="stylesheet" href="/css/app.css">
+	<?php if ($isProductsRoute || $isCustomersRoute) { ?><link rel="stylesheet" href="/css/filtre.css"><?php } ?>
+
 </head>
 <body>
 	<div class="app-shell">

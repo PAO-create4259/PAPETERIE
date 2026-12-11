@@ -16,38 +16,78 @@ class Product {
 		$this->db = $db;
 	}
 
-	public function count(?int $categoryId = null): int {
-		if ($categoryId === null) {
-			return (int) $this->db->fetchField('SELECT COUNT(*) FROM products');
-		}
+	// MODIFICATION ÉTAPE 3 : comptage des produits selon les filtres.
+public function count(array $filters = []): int {
+	$sql = "SELECT COUNT(*) FROM products p WHERE 1=1";
+	$params = [];
 
-		return (int) $this->db->fetchField(
-			'SELECT COUNT(*) FROM products WHERE category_id = ?',
-			[ $categoryId ]
-		);
+	if (!empty($filters['q'])) {
+		$sql .= " AND (p.name LIKE ? OR p.reference LIKE ?)";
+		$search = '%' . $filters['q'] . '%';
+		$params[] = $search;
+		$params[] = $search;
 	}
 
-	/**
-	 * Une page de produits AVEC le nom de leur catégorie.
-	 * Un seul JOIN : on évite le problème N+1 (une requête par produit pour retrouver sa catégorie).
-	 */
-	public function getPage(int $page, int $perPage, ?int $categoryId = null): array {
-		$limit  = max(1, $perPage);
-		$offset = max(0, ($page - 1) * $limit);
-		$categoryFilter = $categoryId === null ? '' : ' WHERE p.category_id = ?';
-		$params = $categoryId === null ? [] : [ $categoryId ];
-
-		return $this->db->fetchAll(
-			"SELECT p.id, p.reference, p.name, p.unit_price, p.stock, p.is_active, p.image,
-			        c.name AS category_name
-			 FROM products p
-			 JOIN categories c ON c.id = p.category_id
-			 $categoryFilter
-			 ORDER BY p.name, p.id
-			 LIMIT $limit OFFSET $offset",
-			$params
-		);
+	if (!empty($filters['category_id'])) {
+		$sql .= " AND p.category_id = ?";
+		$params[] = (int) $filters['category_id'];
 	}
+
+	if (!empty($filters['date_from'])) {
+		$sql .= " AND date(p.created_at) >= date(?)";
+		$params[] = $filters['date_from'];
+	}
+
+	if (!empty($filters['date_to'])) {
+		$sql .= " AND date(p.created_at) <= date(?)";
+		$params[] = $filters['date_to'];
+	}
+
+	return (int) $this->db->fetchField($sql, $params);
+}
+
+// MODIFICATION ÉTAPE 3 : récupération des produits filtrés et triés côté serveur.
+public function getPage(int $page, int $perPage, array $filters = []): array {
+	$limit = max(1, $perPage);
+	$offset = max(0, ($page - 1) * $limit);
+
+	$sql = "SELECT p.id, p.reference, p.name, p.unit_price, p.stock,
+	               p.is_active, p.image, p.created_at,
+	               c.name AS category_name
+	        FROM products p
+	        JOIN categories c ON c.id = p.category_id
+	        WHERE 1=1";
+
+	$params = [];
+
+	if (!empty($filters['q'])) {
+		$sql .= " AND (p.name LIKE ? OR p.reference LIKE ?)";
+		$search = '%' . $filters['q'] . '%';
+		$params[] = $search;
+		$params[] = $search;
+	}
+
+	if (!empty($filters['category_id'])) {
+		$sql .= " AND p.category_id = ?";
+		$params[] = (int) $filters['category_id'];
+	}
+
+	if (!empty($filters['date_from'])) {
+		$sql .= " AND date(p.created_at) >= date(?)";
+		$params[] = $filters['date_from'];
+	}
+
+	if (!empty($filters['date_to'])) {
+		$sql .= " AND date(p.created_at) <= date(?)";
+		$params[] = $filters['date_to'];
+	}
+
+	// Tri alphabétique demandé : A vers Z.
+	$sql .= " ORDER BY p.name COLLATE NOCASE ASC, p.id ASC";
+	$sql .= " LIMIT $limit OFFSET $offset";
+
+	return $this->db->fetchAll($sql, $params);
+}
 
 	/** Un produit, sa catégorie et le nombre de lignes de commande qui le contiennent ; null s'il n'existe pas. */
 	public function find(int $id): ?array {

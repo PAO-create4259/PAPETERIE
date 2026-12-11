@@ -1,0 +1,120 @@
+.products-filters {
+	margin: 0 0 18px;
+	padding: 13px;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+	border: 1px solid var(--nectar-border);
+	border-radius: 14px;
+	background: #fffdfb;
+	box-shadow: 0 4px 12px rgb(87 25 42 / 5%);
+}
+
+.products-filter-search {
+	grid-column: span 2;
+}
+
+.products-filter-field {
+	min-width: 0;
+	display: grid;
+	gap: 5px;
+	color: var(--nectar-red);
+	font-size: 10px;
+	font-weight: 700;
+}
+
+.products-filter-search input,
+.products-filter-field input,
+.products-filter-field select {
+	width: 100%;
+	min-height: 38px;
+	padding: 8px 11px;
+	border: 1px solid #e3b8bd;
+	border-radius: 10px;
+	outline: none;
+	background: var(--nectar-cream);
+	color: var(--nectar-text);
+	font: inherit;
+	font-size: 12px;
+}
+
+.products-filter-search input:focus,
+.products-filter-field input:focus,
+.products-filter-field select:focus {
+	border-color: var(--nectar-red);
+	box-shadow: 0 0 0 3px rgb(137 21 47 / 10%);
+}
+
+.products-filter-submit,
+.products-filter-reset {
+	min-height: 38px;
+	padding: 9px 14px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--nectar-red);
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.products-filter-submit {
+	background: var(--nectar-red);
+	color: #fff;
+}
+
+.products-filter-submit:hover,
+.products-filter-submit:focus-visible {
+	background: var(--nectar-red-dark);
+}
+
+.products-filter-reset {
+	background: var(--nectar-cream);
+	color: var(--nectar-red);
+}
+
+.products-filter-error {
+	margin: -7px 0 16px;
+	color: #a51f36;
+	font-size: 12px;
+}
+
+.products-filter-live {
+	min-height: 1em;
+	margin: -8px 0 12px;
+	color: var(--nectar-muted);
+	font-size: 11px;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	clip-path: inset(50%);
+}
+
+@media (max-width: 820px) {
+	.products-filters {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.products-filter-search {
+		grid-column: span 2;
+	}
+}
+
+@media (max-width: 480px) {
+	.products-filters {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.products-filter-search {
+		grid-column: auto;
+	}
+}
