@@ -23,15 +23,15 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Organisation du binôme | En cours | … |
+| 1 | Organisation du binôme | Terminé | 7 déc. 2026 |
 | 2 | Environnement installé | Terminé | 7 dec 14h30|
 | 3 | Premier « Hello » avec Flight | Terminé | 7 dec 15h15 |
 | 4 | Cahier des charges lu et note de recherche commencée |Terminé|7dec 15h 30  |
 | 5 | Modèle de données et base SQLite | Terminé |  8déc 10h 50 |
 | 6 | Première entité de bout en bout (clients) | Terminé | 9déc 12h 00 |
-| 7 | Authentification et rôles | À faire | … |
+| 7 | Authentification et rôles | En cours | — |
 | 8 | Maquettes et retours visuels | Terminé |9déc |
-| 9 | Jalon de fin de séance | À faire | … |
+| 9 | Jalon de fin de séance | En cours | — |
 
 ---
 
@@ -225,15 +225,15 @@ la logique est répartie entre le contrôleur, qui gère les routes et les répo
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Inscription | [ ] | … | 4236 |
-| Connexion avec mot de passe haché | [ ] | … |4236|
-| Déconnexion | [ ] | … | … |
-| Protection des pages selon le rôle | [ ] | … | … |
-| Contrôle des droits sur chaque route | [ ] | … | … |
+| Inscription (formulaire et enregistrement) | [ ] | — | 4236 |
+| Connexion avec mot de passe haché | [ ] | — | — |
+| Déconnexion | [ ] | — | — |
+| Protection des pages selon le rôle | [ ] | — | — |
+| Contrôle des droits sur chaque route | [ ] | — | — |
 
 **Test de sécurité réalisé (exemple : changer l'identifiant dans l'adresse) et résultat :**
 
-…
+Non réalisé à ce jour. La connexion, la déconnexion et le contrôle des rôles ne sont pas implémentés. Le formulaire d'inscription envoie `name`, `first_name`, `phone`, `city` et `password_confirmation`, alors que le contrôleur attend `nom`, `prenom`, `telephone`, `ville` et `confirmation` ; l'inscription ne fonctionne donc pas encore.
 
 ---
 
@@ -266,12 +266,12 @@ Enfin, les composants équilibrent l'expression graphique et l'efficacité : la 
 
 ## Étape 9 : Jalon de fin de séance
 
-- [X] Dépôt Git propre, avec un historique de commits lisible
-- [ ] `README` expliquant comment installer et lancer le projet
+- [ ] Dépôt Git propre, avec un historique de commits lisible
+- [X] `README` expliquant comment installer et lancer le projet
 - [X] Base SQLite créée par script
 - [X] Liste des clients affichée depuis la base
 
-**Adresse du dernier commit : …**
+**Adresse du dernier commit : https://github.com/PAO-create4259/PAPETERIE/commit/efdb826657ef473a1c86f872515a5222465bf5db**
 
 ---
 
@@ -281,7 +281,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 |---|---|---|---|---|
-| 7 décembre 2026| 4heure | 1,2,3,4 | … | 1|
+| 7 décembre 2026| 4heure | 1,2,3,4 | 5, 6, 7, 8 et 9 | 1|
 | 8 décembre 2026| 4heure | 5,6,8|Indicateur de chargement ou retour après une action| |
 ---
 
@@ -289,17 +289,17 @@ Une ligne par séance de travail.
 
 | Membre | Principales contributions |
 |---|---|
-| Membre 1 | … |
-| Membre 2 | … |
+| Membre 1 | Gestion des clients ; développement des produits et catégories ; interfaces et styles associés. |
+| Membre 2 | Maquettes ; schéma de la base et colonnes des utilisateurs ; début du système d'inscription, à finaliser. |
 
 ---
 
 ## Bilan du binôme
 
-**Points réussis :** …
+**Points réussis :** Les parcours de gestion des clients et des produits/catégories sont présents dans le code. Les maquettes et le README d'installation sont également présents.
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :** Le formulaire d'inscription et son contrôleur n'utilisent pas les mêmes noms de champs. La connexion, la déconnexion et la protection des routes selon les rôles restent à implémenter.
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** Le projet sépare les routes, les contrôleurs, les modèles PDO et les vues. Les formulaires envoient des données au serveur, où elles doivent être validées avant les requêtes à la base SQLite.
 
-**Points à reprendre avec l'enseignant :** …
+**Points à reprendre avec l'enseignant :** Vérifier les noms de champs entre formulaires et contrôleurs, puis terminer et tester la connexion, la déconnexion et les autorisations par rôle.
