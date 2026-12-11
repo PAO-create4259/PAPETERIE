@@ -38,9 +38,9 @@ class InscriptionController
     /**
      * Afficher le formulaire d'inscription
      */
-   public function showInscription(): void
+ public function showInscription(): void
 {
-    $this->app->render('inscription', [], 'content');
+    $this->app->render('inscription/inscription', [], 'content');
 
     $this->app->render('layout', [
         'title' => 'Inscription'
@@ -188,7 +188,6 @@ class InscriptionController
     public function showReinitialisation(): void
 {
     $query = $this->app->request()->query;
-
     $token = $query['token'] ?? '';
 
     if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
@@ -202,7 +201,7 @@ class InscriptionController
         return;
     }
 
-    $this->app->render('reinitialisation', [
+    $this->app->render('inscription/reinitialiser', [
         'token' => $token
     ], 'content');
 

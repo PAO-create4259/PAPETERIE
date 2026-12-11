@@ -225,7 +225,7 @@ la logique est répartie entre le contrôleur, qui gère les routes et les répo
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Inscription (formulaire et enregistrement) | [ ] | — | 4236 |
+| Inscription (formulaire et enregistrement) | [x] | 11 Déc 13h43 | 4236 |
 | Connexion avec mot de passe haché | [ ] | — | — |
 | Déconnexion | [ ] | — | — |
 | Protection des pages selon le rôle | [ ] | — | — |
