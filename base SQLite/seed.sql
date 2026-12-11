@@ -33,6 +33,32 @@ VALUES
 ('Niry', 'Rakoto', 'niry@gmail.com', '0337654321',
  'Ankorondrano', 'Antananarivo', 2);
 
+-- 100 clients supplémentaires pour les essais de recherche et de pagination.
+WITH RECURSIVE serie(n) AS (
+    SELECT 1
+    UNION ALL
+    SELECT n + 1 FROM serie WHERE n < 100
+)
+INSERT INTO customers
+(first_name, last_name, email, phone, address, city, created_by, created_at, updated_at)
+SELECT
+    'Client test',
+    printf('Papeterie %03d', n),
+    printf('client.test.%03d@example.test', n),
+    printf('034%07d', n),
+    printf('Adresse de test %03d', n),
+    CASE n % 5
+        WHEN 0 THEN 'Antananarivo'
+        WHEN 1 THEN 'Toamasina'
+        WHEN 2 THEN 'Fianarantsoa'
+        WHEN 3 THEN 'Mahajanga'
+        ELSE 'Antsirabe'
+    END,
+    2,
+    datetime('now', printf('-%d days', n)),
+    datetime('now', printf('-%d days', n))
+FROM serie;
+
 
 -- =========================================
 -- 3. CATEGORIES
@@ -74,6 +100,26 @@ VALUES
 ('ACC001', 'Gomme', 'Gomme blanche scolaire', 500, 120, 5, 'images/gomme.jpg'),
 
 ('ACC002', 'Règle 30 cm', 'Règle graduée de 30 cm', 1500, 60, 5, 'images/regle.jpg');
+
+-- 100 produits supplémentaires pour les essais de recherche et de pagination.
+WITH RECURSIVE serie(n) AS (
+    SELECT 1
+    UNION ALL
+    SELECT n + 1 FROM serie WHERE n < 100
+)
+INSERT INTO products
+(reference, name, description, unit_price, stock, is_active, category_id, created_at, updated_at)
+SELECT
+    printf('TEST%03d', n),
+    printf('Produit de test %03d', n),
+    printf('Produit de test pour la recherche %03d', n),
+    500 + n * 100,
+    10 + n,
+    CASE WHEN n % 10 = 0 THEN 0 ELSE 1 END,
+    ((n - 1) % 5) + 1,
+    datetime('now', printf('-%d days', n)),
+    datetime('now', printf('-%d days', n))
+FROM serie;
 
 
 -- =========================================

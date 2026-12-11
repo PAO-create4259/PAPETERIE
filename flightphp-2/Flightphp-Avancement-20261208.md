@@ -104,7 +104,7 @@
 - `../Papeterie_VERSIONPERSO/app/controllers/CustomerController.php` et `../Papeterie_VERSIONPERSO/app/controllers/ProductController.php` lisent et valident les paramètres, puis `../Papeterie_VERSIONPERSO/app/models/Customer.php` et `../Papeterie_VERSIONPERSO/app/models/Product.php` construisent les requêtes SQL filtrées et triées.
 - Les scripts JavaScript mettent l'adresse à jour et actualisent les résultats ; les vues `customers/index.php` et `products/index.php` affichent les lignes trouvées ou le message d'absence de résultat.
 
-**Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** À renseigner (volume et temps de test non communiqués).
+**Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** 105 clients et 110 produits au total (100 lignes de test ajoutées à chaque table dans `../Papeterie_VERSIONPERSO/base SQLite/seed.sql`) ; temps constaté à mesurer.
 
 ---
 
