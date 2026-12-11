@@ -100,9 +100,9 @@
 
 **Explication en 3 lignes : chemin d'un filtre depuis la page jusqu'à la requête SQL :**
 
-- Dans les listes des clients et des produits, l'utilisateur saisit une recherche ou choisit un filtre.
-- Les critères sont transmis au serveur et appliqués à la requête SQL pour sélectionner et trier les résultats.
-- L'adresse conserve les critères ; la page affiche les résultats correspondants ou un message si aucun résultat n'est trouvé.
+- L'utilisateur saisit sa recherche ou choisit ses filtres dans `../Papeterie_VERSIONPERSO/app/views/customers/index.php` ou `../Papeterie_VERSIONPERSO/app/views/products/index.php` ; `../Papeterie_VERSIONPERSO/public/filtre/customers-filters.js` et `../Papeterie_VERSIONPERSO/public/filtre/products-filters.js` transmettent les critères.
+- `../Papeterie_VERSIONPERSO/app/controllers/CustomerController.php` et `../Papeterie_VERSIONPERSO/app/controllers/ProductController.php` lisent et valident les paramètres, puis `../Papeterie_VERSIONPERSO/app/models/Customer.php` et `../Papeterie_VERSIONPERSO/app/models/Product.php` construisent les requêtes SQL filtrées et triées.
+- Les scripts JavaScript mettent l'adresse à jour et actualisent les résultats ; les vues `customers/index.php` et `products/index.php` affichent les lignes trouvées ou le message d'absence de résultat.
 
 **Test avec un grand nombre de lignes (nombre utilisé, temps constaté) :** À renseigner (volume et temps de test non communiqués).
 
