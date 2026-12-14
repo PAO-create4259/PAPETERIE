@@ -38,3 +38,30 @@ sqlite3 papeterie.db < seed.sql
 
 Pour vérifier que la base contient les tables :
 sqlite3 papeterie.db ".tables"
+
+
+## Comment pull es changements
+git pull --rebase origin main
+git push origin main:main
+
+## Protection contre le double envoi des formulaires
+
+La protection contre le double envoi est appliquée aux formulaires de création d'un client et d'un produit. Elle évite qu'un clic répété ou qu'une nouvelle soumission pendant l'envoi déclenche plusieurs soumissions depuis la page. Elle repose sur JavaScript côté navigateur : ce n'est pas une garantie contre l'envoi manuel de requêtes HTTP ni contre un utilisateur qui désactive JavaScript.
+
+### Fichiers concernés
+
+- [`public/js/form-submit.js`](../public/js/form-submit.js) contient la logique commune de protection.
+- [`app/views/customers/creation.php`](../app/views/customers/creation.php) active la protection sur le formulaire « Ajouter un client » avec l'attribut `data-disable-on-submit`.
+- [`app/views/products/form.php`](../app/views/products/form.php) active cet attribut uniquement en création de produit. La vue sert aussi à modifier un produit ; dans ce cas, `$editing` est vrai et l'attribut n'est pas ajouté.
+- [`app/views/layout.php`](../app/views/layout.php) charge le fichier JavaScript avec `defer` uniquement sur les routes d'ajout `/admin/customers/ajouter` et `/products/create`. Le script externe respecte la politique CSP du projet, qui autorise les scripts de même origine.
+- [`app/controllers/CustomerController.php`](../app/controllers/CustomerController.php) et [`app/controllers/ProductController.php`](../app/controllers/ProductController.php) reçoivent et traitent les requêtes POST. Le navigateur empêche les soumissions répétées courantes, mais ces contrôleurs n'utilisent pas de jeton d'idempotence à usage unique.
+
+### Fonctionnement
+
+1. La page affiche le formulaire avec `data-disable-on-submit`.
+2. À la première soumission valide, le gestionnaire JavaScript passe son indicateur local `submitting` à `true`, désactive le bouton qui a envoyé le formulaire et lui ajoute `aria-busy="true"`.
+3. Si un autre événement de soumission survient ensuite, le gestionnaire appelle `preventDefault()` : le navigateur ne renvoie pas une deuxième fois le formulaire.
+4. Les champs restent soumis normalement lors du premier envoi ; seul le bouton d'envoi est désactivé.
+5. Si le serveur renvoie la page avec des erreurs de validation, la page est rechargée et le formulaire reçoit un nouvel état JavaScript, permettant à l'utilisateur de corriger les champs et de réessayer.
+
+Le jeton `_csrf` présent dans le formulaire produit sert à vérifier l'origine de la requête ; il n'est pas consommé après usage et ne constitue donc pas, à lui seul, une protection contre les envois répétés. Pour empêcher aussi les répétitions directement au niveau serveur, il faudrait ajouter un mécanisme d'idempotence à usage unique vérifié dans les méthodes `store()`.
