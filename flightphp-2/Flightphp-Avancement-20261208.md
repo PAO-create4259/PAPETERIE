@@ -10,7 +10,7 @@
 |---|---|
 | Membre 1 (nom, prénom) | PAO-create4259|
 | ETU 1 (numéro étudiant du membre 1) | 4259 |
-| Membre 2 (nom, prénom) | MRCOLLSKIN-netizen |
+| Membre 2 (nom, prénom) | MRCOOLSKIN-netizen |
 | ETU 2 (numéro étudiant du membre 2) |4236 |
 | Contexte choisi (gargote, papeterie, autre) | papeterie |
 | Nom du projet |Nectar-PAPETERIE|

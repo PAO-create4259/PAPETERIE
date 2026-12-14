@@ -195,6 +195,8 @@ CREATE TABLE order_lines (
 
     --représente le montant total d'une ligne de commande.
     line_total NUMERIC NOT NULL,
+    line_total NUMERIC NOT NULL
+    CHECK (line_total >= 0),
 
     --Elle signifie qu'un même produit ne peut apparaître qu'une seule fois dans une même commande.
     UNIQUE (order_id, product_id),
@@ -233,3 +235,12 @@ CREATE TABLE audit_logs (
 
 CREATE INDEX idx_audit_date
 ON audit_logs(created_at);
+
+CREATE INDEX idx_order_customer
+ON orders(customer_id);
+
+CREATE INDEX idx_order_created_by
+ON orders(created_by);
+
+CREATE INDEX idx_order_line_order
+ON order_lines(order_id);
