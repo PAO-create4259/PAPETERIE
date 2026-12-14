@@ -66,5 +66,6 @@ $isProductsRoute = is_string($currentPath) && str_starts_with($currentPath, '/pr
 			</main>
 		</div>
 	</div>
+	<?php if ($currentPath === '/admin/customers/ajouter' || $currentPath === '/products/create') { ?><script src="/js/form-submit.js" defer></script><?php } ?>
 </body>
 </html>

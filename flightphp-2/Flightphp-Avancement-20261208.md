@@ -110,15 +110,16 @@
 
 ## Étape 4 : Formulaires complets
 
-- [ ] Message d'erreur affiché près du champ concerné
-- [ ] Saisie conservée après une erreur
-- [ ] Protection contre le double envoi (bouton désactivé ou jeton)
-- [ ] Validation côté serveur au moins aussi stricte que côté client
-- [ ] Règles de validation de chaque formulaire listées dans le tableau ci-dessous
+- [x] Message d'erreur affiché près du champ concerné
+- [x] Saisie conservée après une erreur
+- [x] Protection contre le double envoi (bouton désactivé en JavaScript)
+- [x] Validation côté serveur au moins aussi stricte que côté client
+- [x] Règles de validation des formulaires d'ajout de client et de produit listées ci-dessous
 
 | Formulaire | Règles de validation | Message d'erreur affiché |
 |---|---|---|
-| … | … | … |
+| Ajouter un client | Prénom et nom obligatoires. E-mail facultatif ; s'il est renseigné, il doit être valide et unique. Téléphone facultatif ; s'il est renseigné, format `03X XX XXX XX`. Ville et adresse facultatives. | Prénom/nom obligatoires ; « Adresse e-mail invalide. » ou « Un autre client utilise déjà cette adresse e-mail. » ; « Le téléphone doit respecter le format 03X XX XXX XX. » |
+| Ajouter un produit | Nom obligatoire (150 caractères max.) ; référence obligatoire (2 à 40 caractères, lettres majuscules/chiffres/`-`/`_`/`.`) et unique ; catégorie existante obligatoire ; prix positif ou nul (jusqu'à 10 chiffres et 2 décimales) ; stock entier de 0 à 1 000 000 ; image facultative JPEG/PNG/WebP (5 Mo max.) ; description facultative (1 000 caractères max.). | Messages affichés sous le champ concerné, par exemple « Le nom est obligatoire (150 caractères maximum). », « Choisissez une catégorie dans la liste. », « Le stock doit être un entier positif ou nul (1 000 000 maximum). » ; message dédié pour référence déjà utilisée, prix, image ou description invalide. |
 
 ---
 

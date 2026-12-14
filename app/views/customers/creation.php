@@ -26,7 +26,7 @@ $fields = [
 			</div>
 		<?php } ?>
 
-		<form class="customer-form" method="post" action="/admin/customers/ajouter">
+		<form class="customer-form" method="post" action="/admin/customers/ajouter" data-disable-on-submit>
 			<?php foreach ($fields as $name => [$label, $type, $required]) { ?>
 				<p class="customer-form-field">
 					<label for="<?= $name ?>"><?= $e($label) ?><?= $required ? ' *' : '' ?></label>

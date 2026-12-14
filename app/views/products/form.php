@@ -22,7 +22,7 @@ $imagePreview = $editing ? Media::productImage($product['image'] ?? null) : null
 			</div>
 		<?php } ?>
 
-		<form class="product-form" method="post" action="<?= $action ?>" enctype="multipart/form-data">
+		<form class="product-form" method="post" action="<?= $action ?>" enctype="multipart/form-data"<?= $editing ? '' : ' data-disable-on-submit' ?>>
 			<input type="hidden" name="_csrf" value="<?= $e($csrf) ?>">
 
 			<div class="product-form-image-panel">
